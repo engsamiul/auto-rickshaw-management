@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-const API_BASE = "http://localhost:5274";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5274";
+
 
 type ReportRow = {
   vehicleId: number;

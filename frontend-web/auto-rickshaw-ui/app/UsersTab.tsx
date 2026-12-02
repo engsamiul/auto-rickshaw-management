@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-const API_URL = 'http://localhost:5274/api/users';
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5274'}/api/users`;
+
 const ROLES = ['Admin', 'Manager', 'Accountant'] as const;
 type Role = (typeof ROLES)[number];
 
