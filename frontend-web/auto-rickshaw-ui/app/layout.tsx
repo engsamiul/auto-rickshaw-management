@@ -8,13 +8,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <head>
-        <script src="https://tailwindcss.com"></script>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://tailwindcss.com" />
       </head>
       <body className="antialiased">{children}</body>
     </html>
