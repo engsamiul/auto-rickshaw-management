@@ -11,12 +11,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// ২. CORS (Next.js http://localhost:3000)
+// ২. CORS (আপডেট ১: Vercel ও যেকোনো লাইভ ডোমেইন থেকে রিকোয়েস্ট অনুমোদনের জন্য)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowNextJs", policy =>
     {
-        policy.WithOrigins("http://localhost:3000")
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -50,6 +50,13 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+// আপডেট ২: লাইভ সার্ভারে চালু হওয়ার সাথে সাথে অটোমেটিক ডাটাবেস টেবিল ও Admin ইউজার তৈরি করবে
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
 
 if (app.Environment.IsDevelopment())
 {
