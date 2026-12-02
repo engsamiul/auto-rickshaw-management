@@ -1,0 +1,11 @@
+@AutoRickshawAPI_HostAddress = http://localhost:5274
+
+GET {{AutoRickshawAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AutoRickshawAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
